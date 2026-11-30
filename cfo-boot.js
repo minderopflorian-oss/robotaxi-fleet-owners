@@ -47,11 +47,13 @@
     const a=e.target.closest && e.target.closest('a[href*="communities/1912893645050511710"]');
     if(!a)return;
     try{
+      const path=a.getAttribute('data-goatcounter-click')||'join-community';
+      const title=path==='join-community'?'Join the community click':path;
       if(window.goatcounter&&goatcounter.count){
-        if(!a.hasAttribute('data-goatcounter-click')) goatcounter.count({path:'join-community',title:'Join the community click',event:true});
+        if(!a.hasAttribute('data-goatcounter-click')) goatcounter.count({path:path,title:title,event:true});
         return;
       }
-      const u='https://cybercabfleetowners.goatcounter.com/count?p='+encodeURIComponent('join-community')+'&t='+encodeURIComponent('Join the community click')+'&e=true';
+      const u='https://cybercabfleetowners.goatcounter.com/count?p='+encodeURIComponent(path)+'&t='+encodeURIComponent(title)+'&e=true';
       if(navigator.sendBeacon) navigator.sendBeacon(u); else (new Image()).src=u;
     }catch(_){}
   },true);
