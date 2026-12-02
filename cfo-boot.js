@@ -44,7 +44,7 @@
   }
 
   document.addEventListener('click',e=>{
-    const a=e.target.closest && e.target.closest('a[href*="communities/1912893645050511710"]');
+    const a=e.target.closest && e.target.closest('a[data-goatcounter-click], a[href*="communities/1912893645050511710"]');
     if(!a)return;
     try{
       const path=a.getAttribute('data-goatcounter-click')||'join-community';
