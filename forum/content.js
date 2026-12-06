@@ -50,11 +50,11 @@ export const COURSES=[
   ['Your 90-Day Readiness Plan','Put it together into your own plan .']
  ].map((l,i)=>({id:'impl-'+(i+1),t:l[0],d:l[1]+(l[2]?' Video chapter on X .':' Request the guide by email .'),url:l[2]||REQ}))},
  {id:'econ',title:'Cybercab Economics Guide',desc:'How the cost of running one robotaxi adds up , per km and per mile .',lessons:[
-  {id:'econ-1',t:'Request the Economics Guide',d:'24 pages . Credit @CernBasher and AJ @alojoh .',url:REQ},
+  {id:'econ-1',t:'Request the Economics Guide',d:'21 pages . Credit @CernBasher and AJ @alojoh .',url:REQ},
   {id:'econ-3',t:'Tool : cost-per-km calculator',d:'Enter your own numbers and see your cost per km , per day and per month , with a breakdown .',url:'#tools/costkm',tool:1},
   {id:'econ-2',t:'Discuss your cost assumptions',d:'Share your inputs in Fleet planning and compare with others .',go:'planning'}],tool:'costkm'},
  {id:'fund',title:'Funding & Depreciation Guide',desc:'Ways to fund a fleet and keep depreciation under control .',lessons:[
-  {id:'fund-1',t:'Request the Funding & Depreciation Guide',d:'18 pages . Credit Michiel van Duijn , Tesla to Mars episode 39 .',url:REQ},
+  {id:'fund-1',t:'Request the Funding & Depreciation Guide',d:'14 pages . Credit Michiel van Duijn , Tesla to Mars episode 39 .',url:REQ},
   {id:'fund-2',t:'Ask a general funding question',d:'General questions only . No financial advice in the forum .',go:'funding'}]},
  {id:'hubs',title:'Charging & Depot Hubs Guide',desc:'How to size , build , staff and finance a hub that charges , cleans and parks robotaxis .',lessons:[
   {id:'hubs-1',t:'Request the Charging & Depot Hubs Guide',d:'13 pages . Based on a real hub model .',url:REQ},
