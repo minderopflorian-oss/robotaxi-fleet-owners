@@ -95,4 +95,4 @@ footer .tag{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-
 .join-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;min-height:44px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#000;font-weight:500;font-size:14px;letter-spacing:.02em;text-align:center;align-items:center;justify-content:center;box-shadow:0 -4px 20px rgba(0,0,0,.35)}
 .join-bar:hover{background:var(--gold2)}
 .join-bar:focus-visible{outline:2px solid #000;outline-offset:-4px}
-@media(max-width:1000px){.join-bar.is-in{display:flex}}
+@media(max-width:1000px){.join-bar.is-in{display:block;line-height:20px}}
