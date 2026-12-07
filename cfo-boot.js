@@ -58,3 +58,17 @@
     }catch(_){}
   },true);
 })();
+
+(()=>{
+  const bar=document.getElementById('join-bar'),hero=document.getElementById('top'),join=document.getElementById('join');
+  if(!bar||!hero||!join)return;
+  let heroIn=true;
+  const sync=()=>bar.classList.toggle('is-in',!heroIn&&join.getBoundingClientRect().top>(window.innerHeight||0));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===hero)heroIn=e.isIntersecting});sync()},{threshold:0});
+  io.observe(hero);io.observe(join);
+  const foot=document.querySelector('footer');if(foot)io.observe(foot);
+  (window.CFO_STATS||(window.CFO_STATS=fetch('/data/cybercab-stats.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('stats');return r.json()}))).then(d=>{
+    const m=d&&d.members,n=Array.isArray(m)&&m.length&&m[m.length-1].count;
+    if(n){const s=bar.querySelector('[data-members]');if(s)s.textContent=n.toLocaleString('en-US')}
+  }).catch(()=>{});
+})();
