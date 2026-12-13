@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Depot Nights · Free robotaxi depot game · Cybercab Fleet Owners</title>
+<meta name="description" content="Depot Nights is a free browser game. Run a robotaxi fleet: pick depots, charge overnight, clean every car between shifts and grow your geofence. Game, not financial advice.">
+<link rel="canonical" href="https://cybercabfleetowners.com/game/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cybercabfleetowners.com/game/">
+<meta property="og:site_name" content="Cybercab Fleet Owners">
+<meta property="og:title" content="Depot Nights · Free robotaxi depot game">
+<meta property="og:description" content="Pick depots, charge overnight, clean every car and grow your geofence. A free browser game from the Cybercab Fleet Owners community.">
+<meta property="og:image" content="https://cybercabfleetowners.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Depot Nights · Free robotaxi depot game">
+<meta name="twitter:description" content="Pick depots, charge overnight, clean every car and grow your geofence. A free browser game from the Cybercab Fleet Owners community.">
+<meta name="twitter:image" content="https://cybercabfleetowners.com/og.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon-180.png">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/game/game.css">
+<script src="/ref.js"></script>
+<script data-goatcounter="https://cybercabfleetowners.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Depot Nights","url":"https://cybercabfleetowners.com/game/","description":"A free browser game about running a robotaxi depot: overnight charging, cleaning time and geofence growth.","inLanguage":"en","applicationCategory":"Game","genre":"Simulation","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Cybercab Fleet Owners","url":"https://cybercabfleetowners.com/"}}</script>
+</head>
+<body class="cfn-pad game">
+<nav id="cfn" class="cfn" aria-label="Main"><a class="brand" href="/"><img src="/img/logo-mark-wide.png" alt="Cybercab Fleet Owners logo">Cybercab <b>Fleet</b> Owners</a><button class="burger" type="button" aria-expanded="false" aria-controls="cfmenu" aria-label="Menu"><span></span><span></span><span></span></button><div class="links" id="cfmenu"><ul class="mnu"><li class="top"><a href="/">Home</a></li><li class="top"><a href="/fleet.html">Build your fleet</a></li></ul><a data-goatcounter-click="join-community" class="cta" href="https://x.com/i/communities/1912893645050511710" target="_blank" rel="noopener">Join the community</a></div></nav>
+
+<main id="app">
+  <header id="hud">
+    <div class="hud-l">
+      <div class="clock"><b id="h-day">Day 1</b> <span id="h-time">06:00</span></div>
+      <div class="phase" id="h-phase"></div>
+    </div>
+    <div class="hud-m">
+      <div class="stat"><small>Credits</small><b id="h-cr">0</b></div>
+      <div class="stat"><small>Rating</small><b id="h-rt">4.0</b></div>
+      <div class="stat"><small>Rides today</small><b id="h-rd">0</b></div>
+      <div class="stat"><small>Missed</small><b id="h-ms">0</b></div>
+    </div>
+    <div class="hud-r">
+      <div class="spd" role="group" aria-label="Game speed">
+        <button type="button" data-sp="0" aria-label="Pause">II</button><button type="button" data-sp="1">1x</button><button type="button" data-sp="2">2x</button><button type="button" data-sp="4">4x</button>
+      </div>
+      <button type="button" id="btn-menu" class="mbtn" aria-label="Menu">Menu</button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="City map and day timeline">
+    <canvas id="map" aria-label="Map of your depots and cars"></canvas>
+    <canvas id="strip" aria-label="24 hour demand and power price timeline"></canvas>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section id="panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="depots" class="on">Depots</button>
+      <button type="button" role="tab" data-tab="fleet">Fleet</button>
+      <button type="button" role="tab" data-tab="policy">Rules</button>
+      <button type="button" role="tab" data-tab="growth">Growth</button>
+    </div>
+    <div class="pane" id="pane-depots"></div>
+    <div class="pane" id="pane-fleet" hidden></div>
+    <div class="pane" id="pane-policy" hidden>
+      <div class="rule"><label for="r-p">Fare <b id="v-p">1.00x</b></label><input id="r-p" type="range" min="0.6" max="2" step="0.05" value="1"><p id="t-p"></p><p class="help">Higher fares bring fewer riders. Find the sweet spot, then raise it when your cars are all busy.</p></div>
+      <div class="rule"><label for="r-ret">Send home below <b id="v-ret">25%</b></label><input id="r-ret" type="range" min="10" max="50" step="1" value="25"><p class="help">Cars under this charge stop taking rides. Too low risks a flat battery mid-trip, too high wastes driving time.</p></div>
+      <div class="rule"><label for="r-tgt">Daytime charge target <b id="v-tgt">80%</b></label><input id="r-tgt" type="range" min="50" max="100" step="5" value="80"><p class="help">Charging slows down above 80%, so stopping early frees the charger sooner.</p></div>
+      <div class="rule"><label for="r-cln">Clean when below <b id="v-cln">65%</b></label><input id="r-cln" type="range" min="40" max="90" step="1" value="65"><p class="help">Dirty cars lower your rating. Cars below this level skip rides and wait for a free cleaning bay.</p></div>
+      <label class="tog"><input id="r-night" type="checkbox" checked><span>Full charge overnight (22:00 to 06:00, cheap power)</span></label>
+      <label class="tog"><input id="r-peak" type="checkbox" checked><span>Avoid charging at peak power (17:00 to 21:00)</span></label>
+    </div>
+    <div class="pane" id="pane-growth" hidden></div>
+  </section>
+
+  <footer id="foot">
+    <span>Game, not financial advice. All numbers are fictional.</span>
+    <span><a href="/">Back to the home page</a> · <a data-goatcounter-click="game-join" class="gl" href="https://x.com/i/communities/1912893645050511710" target="_blank" rel="noopener">Join our community</a></span>
+  </footer>
+</main>
+
+<div id="toast" role="status"></div>
+
+<div class="ov" id="ov-start">
+  <div class="card-ov">
+    <div class="kicker">Free browser game</div>
+    <h1>Depot <span class="gold">Nights</span></h1>
+    <p class="lead">Run a robotaxi fleet from your own depots. Charge cheap at night, clean every car between shifts and grow your geofence before the rush hour hits.</p>
+    <div class="btns">
+      <button type="button" class="pill g" id="btn-start">Start</button>
+      <button type="button" class="pill o" id="btn-new" hidden>New game</button>
+    </div>
+    <a data-goatcounter-click="game-join" class="pill j" href="https://x.com/i/communities/1912893645050511710" target="_blank" rel="noopener">Join our community</a>
+    <h2 class="hh">How to play</h2>
+    <ul class="how">
+      <li><b>Riders follow the clock.</b> Rush hours are busy, nights are quiet. Every ride drains the battery and dirties the car.</li>
+      <li><b>Depots fix your cars.</b> Chargers and cleaning bays take time. A car in the bay is a car not driving.</li>
+      <li><b>Power has a daily rhythm.</b> Cheap overnight, expensive at peak. Plan the charge before the evening rush.</li>
+      <li><b>Pick your sites.</b> Close to riders means short trips but high rent. Far away is cheap but slow. Watch parking and grid limits.</li>
+      <li><b>Set the rules.</b> Choose when cars head home, how full to charge, how clean to stay and your fare. Keep the rating high to unlock bigger geofences.</li>
+    </ul>
+    <p class="goal">Goal: run the fleet for 14 days and finish with the best score.</p>
+    <p class="fine">Game, not financial advice. All numbers are fictional.<br><a href="/">Back to the home page</a></p>
+    <noscript><p class="fine">This game needs JavaScript.</p></noscript>
+  </div>
+</div>
+
+<div class="ov" id="ov-menu" hidden>
+  <div class="card-ov">
+    <div class="kicker">Paused</div>
+    <h2>Depot Nights</h2>
+    <div class="sum" id="m-sum"></div>
+    <div class="btns">
+      <button type="button" class="pill g" id="btn-resume">Resume</button>
+      <button type="button" class="pill o" id="btn-restart">New game</button>
+    </div>
+    <a data-goatcounter-click="game-join" class="pill j" href="https://x.com/i/communities/1912893645050511710" target="_blank" rel="noopener">Join our community</a>
+    <p class="fine">Game, not financial advice. All numbers are fictional.<br><a href="/">Back to the home page</a></p>
+  </div>
+</div>
+
+<div class="ov" id="ov-end" hidden>
+  <div class="card-ov">
+    <div class="kicker" id="e-kick">Season complete</div>
+    <h2 id="e-title">Nice run</h2>
+    <p class="lead" id="e-text"></p>
+    <div class="sum" id="e-sum"></div>
+    <div class="btns">
+      <button type="button" class="pill g" id="btn-endless">Keep playing</button>
+      <button type="button" class="pill o" id="btn-again">New run</button>
+    </div>
+    <a data-goatcounter-click="game-join" class="pill j" href="https://x.com/i/communities/1912893645050511710" target="_blank" rel="noopener">Join our community</a>
+    <p class="fine">Game, not financial advice. All numbers are fictional.<br><a href="/">Back to the home page</a></p>
+  </div>
+</div>
+
+<script src="/nav.js"></script>
+<script src="/game/sim.js"></script>
+<script src="/game/ui.js"></script>
+</body>
+</html>
